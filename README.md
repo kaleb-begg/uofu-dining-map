@@ -7,10 +7,19 @@ Interactive campus dining map using the University of Utah public Facilities GIS
 - `index.html` — webpage structure
 - `css/styles.css` — visual styling
 - `js/app.js` — map logic, filters, analytics, CSV import/export
-- `data/dining-data.csv` — dining location data
+- `data/TestMap.csv` — dining location data
 
 ## GitHub Pages
 
 Upload these files/folders to your repository root, then use Settings → Pages → Deploy from a branch → `main` → `/ (root)`.
 
-If you update dining metrics later, edit or replace `data/dining-data.csv` with the same columns.
+## Updating the data
+
+Edit or replace `data/TestMap.csv` with the same columns. `monthlyRevenue`, `monthlyProfit` and `profitMargin` are recalculated from the other columns, so changing them in the file has no effect:
+
+- Monthly revenue = daily traffic × average ticket × 30
+- Monthly profit = monthly revenue − monthly expenses
+
+Locations with the same `building` text share one marker in the building view. A new `type` gets its own filter button automatically. Leave a cell blank when a figure is unknown and it shows as "–".
+
+Imported CSVs and changed figures stay in the viewer's browser tab. Use Export CSV to keep them.
